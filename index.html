@@ -1,0 +1,1374 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0E0F0C">
+<meta name="description" content="Compare preços, acompanhe os menores valores e planeje suas compras com o ORFIN.">
+<title>ORFIN Menor Preço</title>
+<meta name="application-name" content="ORFIN Menor Preço">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Menor Preço">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+<style>
+
+
+:root { --ink: #1A1A1A; --cream: #FFF8E6; --yellow: #FFC400; --lime: #C6F24A; --mist: #E6F3FF; --white: #fff; --muted: #6E695B; --line: #E8E1CE; --red: #D13B3B; --green: #17803D; --green-soft: #E2F4E7; --red-soft: #FCE6E3; --lime-soft: #F0F9D3; --sun-soft: #F6EFD2; --r: 22px; --ease: cubic-bezier(.32,.72,0,1); --spring: cubic-bezier(.32,.72,0,1); --sab: env(safe-area-inset-bottom,0px); }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; touch-action: manipulation; text-size-adjust: 100%; }
+
+body { margin: 0px; background: var(--cream); color: var(--ink); font-family: Sora, system-ui, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; font-weight: 500; line-height: 1.45; text-rendering: optimizelegibility; }
+
+button, input { font: inherit; color: inherit; }
+
+button { cursor: pointer; border: 0px; background: none; transition: transform 0.12s ease-out, background 0.2s, box-shadow 0.2s, opacity 0.2s; }
+
+button:active { transform: scale(0.97); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+.sidebar { display: none; }
+
+.main { min-height: 100vh; padding-bottom: calc(112px + var(--sab)); }
+
+.topbar { height: 72px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+
+.brand { font-weight: 800; font-size: 22px; letter-spacing: -1.3px; display: flex; align-items: baseline; gap: 7px; }
+
+.brand span { font-weight: 500; color: var(--muted); }
+
+.icon-btn { width: 44px; height: 44px; border: 1px solid var(--line); background: rgb(255, 255, 255); border-radius: 15px; display: grid; place-items: center; font-size: 19px; }
+
+.content { max-width: 1280px; margin: auto; padding: 4px 20px 36px; }
+
+.view { display: none; }
+
+.view.active { display: block; animation: viewIn .22s var(--ease); }
+
+@keyframes viewIn { 
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.hero { margin: 6px 0px 18px; }
+
+h1 { font-size: 36px; line-height: 1.02; letter-spacing: -2.2px; margin: 0px 0px 9px; font-weight: 800; }
+
+.subtitle { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0px; max-width: 520px; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px; margin: 16px 0px 4px; }
+
+.stat { background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 20px; padding: 14px 15px; }
+
+.stat b { display: block; font-size: 22px; letter-spacing: -1px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.stat span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+.stat.win { background: var(--ink); color: rgb(255, 255, 255); border-color: var(--ink); position: relative; overflow: hidden; }
+
+.stat.win b { color: var(--lime); }
+
+.stat.win span { color: rgb(184, 180, 166); }
+
+.search { height: 54px; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 18px; display: flex; align-items: center; gap: 10px; padding: 0px 16px; margin: 14px 0px 12px; transition: 0.2s; color: var(--muted); }
+
+.search:focus-within { border-color: var(--ink); box-shadow: 0 0 0 4px var(--mist); color: var(--ink); }
+
+.search input { border: 0px; outline: 0px; background: none; width: 100%; font-size: 16px; color: var(--ink); }
+
+.filters { display: flex; gap: 8px; overflow: auto; scrollbar-width: none; padding: 2px 0px 4px; }
+
+.filters::-webkit-scrollbar { display: none; }
+
+.chip { border: 1px solid var(--line); background: rgb(255, 255, 255); border-radius: 999px; padding: 10px 15px; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--ink); }
+
+.chip.active { background: var(--ink); color: rgb(255, 255, 255); border-color: var(--ink); animation: pop .35s var(--spring); }
+
+.section-head { display: flex; justify-content: space-between; align-items: center; margin: 20px 0px 12px; }
+
+.section-head h2 { font-size: 17px; letter-spacing: -0.6px; margin: 0px; font-weight: 700; }
+
+.link-btn { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: rgb(255, 255, 255); }
+
+.champs { display: flex; gap: 8px; overflow: auto; scrollbar-width: none; margin: 2px 0px 6px; }
+
+.champs::-webkit-scrollbar { display: none; }
+
+.champ { flex: 0 0 auto; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; min-width: 150px; }
+
+.champ b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 3px; }
+
+.champ span { font-size: 11px; color: var(--muted); }
+
+.champ:first-child { background: var(--lime-soft); border-color: var(--lime); }
+
+.champ:first-child span { color: rgb(61, 74, 18); }
+
+.grid { display: grid; gap: 12px; }
+
+.card { background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: rgba(26, 26, 26, 0.04) 0px 6px 22px; position: relative; }
+
+.stagger .card { animation: cardIn .3s var(--ease) both; }
+
+@keyframes cardIn { 
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.card.flash { animation: 1.2s ease-out 0s 1 normal none running flash; }
+
+@keyframes flash { 
+  0% { background: rgb(243, 251, 245); }
+  100% { background: rgb(255, 255, 255); }
+}
+
+.p-row { display: flex; gap: 12px; align-items: center; }
+
+.avatar { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: 0 0 auto; letter-spacing: -0.5px; }
+
+.p-name { font-size: 15px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.25; }
+
+.meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.p-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 16px; }
+
+.price { font-size: 28px; font-weight: 700; letter-spacing: -1.5px; white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.best { display: inline-flex; align-items: center; gap: 5px; background: var(--green-soft); color: var(--green); border-radius: 11px; padding: 7px 10px; font-size: 11px; font-weight: 700; }
+
+.best svg { width: 13px; height: 13px; fill: var(--green); stroke: var(--green); stroke-width: 1.5; }
+
+.best.neutral { background: rgb(241, 236, 219); color: var(--muted); }
+
+.t-good { color: var(--green); }
+
+.t-bad { color: var(--red); }
+
+.worst-line { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.worst-line b { font-weight: 700; }
+
+.place { font-size: 12px; color: var(--muted); margin-top: 11px; display: flex; align-items: center; gap: 6px; }
+
+.place svg { width: 14px; height: 14px; }
+
+.save-note { font-size: 12px; font-weight: 600; margin-top: 9px; background: var(--mist); border-radius: 11px; padding: 8px 11px; display: inline-block; }
+
+.card-actions { display: flex; gap: 8px; margin-top: 16px; }
+
+.small-btn { border-radius: 14px; padding: 12px 15px; background: var(--ink); color: rgb(255, 255, 255); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 0%; }
+
+.small-btn.light { background: rgb(244, 240, 227); color: var(--ink); flex: 0 0 auto; }
+
+.small-btn.yellow { background: var(--ink); color: rgb(255, 255, 255); }
+
+.empty { padding: 42px 22px; text-align: center; border: 2px dashed rgb(221, 214, 194); border-radius: 24px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 8px; letter-spacing: -0.5px; }
+
+.empty .small-btn { margin-top: 16px; flex: 0 0 auto; padding: 14px 20px; }
+
+.fab { position: fixed; z-index: 20; right: 18px; bottom: calc(92px + var(--sab)); width: 60px; height: 60px; border-radius: 21px; background: var(--ink); color: rgb(255, 255, 255); display: grid; place-items: center; box-shadow: rgba(26, 26, 26, 0.25) 0px 12px 28px; }
+
+.fab svg { width: 28px; height: 28px; stroke-width: 2.6; transition: transform .3s var(--spring); }
+
+.bottom-nav { position: fixed; z-index: 19; left: 10px; right: 10px; bottom: calc(10px + var(--sab)); height: 68px; padding: 6px; border: 1px solid var(--line); border-radius: 26px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px); display: grid; grid-template-columns: repeat(4, 1fr); box-shadow: rgba(26, 26, 26, 0.12) 0px 14px 40px; }
+
+.nav-pill { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(25% - 3px); background: var(--ink); border-radius: 20px; transition: transform .35s var(--ease); }
+
+.nav-item { position: relative; z-index: 1; color: rgb(139, 134, 120); font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; transition: color 0.25s; }
+
+.nav-item svg { font-size: 20px; transition: transform .35s var(--spring); }
+
+.nav-item.active { color: rgb(255, 255, 255); }
+
+.nav-item.active svg { color: var(--lime); }
+
+.balance { background: var(--ink); color: rgb(255, 255, 255); border-radius: 28px; padding: 22px; margin: 6px 0px 18px; box-shadow: rgba(26, 26, 26, 0.16) 0px 18px 44px; }
+
+.balance label { display: block; font-size: 12px; color: rgb(184, 180, 166); margin-bottom: 6px; font-weight: 500; }
+
+.balance-row { display: flex; align-items: baseline; gap: 8px; font-size: 30px; font-weight: 800; letter-spacing: -1.2px; }
+
+.balance-row span { color: var(--lime); }
+
+.balance input { width: 100%; border: 0px; outline: 0px; background: none; color: rgb(255, 255, 255); font-size: 34px; font-weight: 800; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; }
+
+.balance input::placeholder { color: rgb(85, 85, 85); }
+
+.quick-money { display: flex; gap: 7px; margin: 12px 0px 4px; flex-wrap: wrap; }
+
+.quick-money button { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 9px 13px; font-size: 12px; font-weight: 600; color: rgb(255, 255, 255); }
+
+.quick-money button:hover { background: rgba(255, 255, 255, 0.18); }
+
+.meter { height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; margin: 16px 0px 6px; overflow: hidden; }
+
+.meter i { display: block; height: 100%; width: 0px; border-radius: 99px; background: var(--lime); transition: width .35s var(--ease),background .3s; }
+
+.meter-msg { font-size: 12px; font-weight: 600; color: rgb(216, 212, 198); min-height: 18px; }
+
+.sim-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 13px; margin-top: 13px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; color: rgb(216, 212, 198); }
+
+.sim-total strong { font-size: 20px; color: rgb(255, 255, 255); letter-spacing: -0.8px; font-variant-numeric: tabular-nums; }
+
+.balance.over { animation: 0.45s ease 0s 1 normal none running shake; }
+
+@keyframes shake { 
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-3px); }
+  60% { transform: translateX(3px); }
+}
+
+.select-card { display: flex; align-items: center; gap: 13px; cursor: pointer; user-select: none; transition: transform .2s var(--spring),border-color .2s,box-shadow .2s,background .2s; overflow: hidden; }
+
+.select-card:active { transform: scale(0.985); }
+
+.select-card.selected { border-color: rgb(169, 214, 58); box-shadow: rgb(169, 214, 58) 0px 0px 0px 1px; background: rgb(249, 253, 235); }
+
+.select-card.pop { animation: pop .4s var(--spring); }
+
+@keyframes pop { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.check { width: 28px; height: 28px; border: 2px solid rgb(217, 212, 196); border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto; transition: .25s var(--spring); }
+
+.check svg { width: 16px; height: 16px; stroke-width: 3.2; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s .08s var(--ease); }
+
+.selected .check { background: var(--lime); border-color: var(--lime); }
+
+.selected .check svg { stroke-dashoffset: 0; }
+
+.sel-price { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 700; letter-spacing: -0.8px; white-space: nowrap; }
+
+.buy-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+
+.buy-tools .search { flex: 1 1 0%; margin: 0px; }
+
+.hrow { display: flex; align-items: center; gap: 13px; cursor: pointer; }
+
+.hrow .price { font-size: 20px; letter-spacing: -1px; }
+
+.tag-min, .tag-max { display: inline-block; border-radius: 8px; padding: 3px 7px; font-size: 10px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+
+.tag-min { background: var(--green-soft); color: var(--green); }
+
+.tag-max { background: var(--red-soft); color: var(--red); }
+
+.modal-back { position: fixed; z-index: 50; inset: 0px; background: rgba(20, 20, 20, 0.5); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; backdrop-filter: blur(3px); }
+
+.modal-back.open { opacity: 1; pointer-events: auto; }
+
+.modal { width: 100%; max-width: 640px; background: var(--cream); border-radius: 30px 30px 0px 0px; padding: 10px 20px calc(22px + var(--sab)); max-height: 94vh; overflow: auto; transform: translateY(100%); transition: transform .4s var(--ease); }
+
+.modal-back.open .modal { transform: none; }
+
+.grab { width: 42px; height: 5px; border-radius: 9px; background: rgb(217, 211, 191); margin: 0px auto 12px; }
+
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.modal h2 { font-size: 22px; letter-spacing: -1px; margin: 0px; font-weight: 800; }
+
+.close { width: 40px; height: 40px; border: 1px solid var(--line); background: rgb(255, 255, 255); border-radius: 14px; display: grid; place-items: center; }
+
+.field { margin-bottom: 16px; }
+
+.field > label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.1px; }
+
+.field > label em { font-style: normal; font-weight: 500; color: var(--muted); }
+
+.combo { height: 52px; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 10px; padding: 0px 14px; color: var(--muted); transition: 0.2s; }
+
+.combo:focus-within { border-color: var(--ink); box-shadow: 0 0 0 4px var(--mist); color: var(--ink); }
+
+.combo input { border: 0px; outline: 0px; background: none; width: 100%; font-size: 15px; color: var(--ink); }
+
+.opts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+
+.opts.rows { flex-direction: column; gap: 6px; }
+
+.opt { background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 13px; padding: 10px 13px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; text-align: left; }
+
+.opt small { color: var(--muted); font-weight: 500; font-size: 11px; }
+
+.opt:hover { border-color: var(--ink); }
+
+.opts.rows .opt { width: 100%; padding: 13px 14px; justify-content: space-between; }
+
+.opt.new { background: var(--lime-soft); border-color: var(--lime); animation: pop .35s var(--spring); }
+
+.opt.new svg { width: 15px; height: 15px; stroke-width: 3; }
+
+.hint { font-size: 12px; color: var(--muted); margin: 2px 0px 0px; width: 100%; }
+
+.chosen { display: flex; align-items: center; gap: 10px; background: rgb(255, 255, 255); border: 2px solid var(--lime); border-radius: 16px; padding: 0px 8px 0px 12px; height: 52px; animation: pop .4s var(--spring); }
+
+.chosen.is-new { border-color: rgb(168, 210, 245); }
+
+.chosen .ok { width: 24px; height: 24px; border-radius: 9px; background: var(--lime); display: grid; place-items: center; flex: 0 0 auto; }
+
+.chosen.is-new .ok { background: rgb(168, 210, 245); }
+
+.chosen .ok svg { width: 14px; height: 14px; stroke-width: 3.2; }
+
+.chosen b { flex: 1 1 0%; font-size: 15px; font-weight: 700; letter-spacing: -0.3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.chosen em { font-style: normal; font-size: 11px; font-weight: 700; background: var(--mist); border-radius: 8px; padding: 4px 8px; }
+
+.chosen-x { width: 36px; height: 36px; border-radius: 12px; background: rgb(244, 240, 227); display: grid; place-items: center; }
+
+.summary { display: flex; justify-content: space-between; align-items: center; background: var(--mist); border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 600; margin-bottom: 16px; animation: pop .35s var(--spring); }
+
+.summary button { font-size: 12px; font-weight: 700; background: rgb(255, 255, 255); border-radius: 11px; padding: 8px 12px; }
+
+.price-input { height: 68px; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 20px; display: flex; align-items: center; gap: 10px; padding: 0px 18px; transition: 0.2s; }
+
+.price-input:focus-within { border-color: var(--ink); box-shadow: 0 0 0 4px var(--mist); }
+
+.price-input span { font-size: 22px; font-weight: 700; color: var(--muted); }
+
+.price-input input { border: 0px; outline: 0px; background: none; width: 100%; font-size: 32px; font-weight: 800; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; }
+
+.price-input input::placeholder { color: rgb(207, 201, 182); }
+
+.shake { animation: 0.4s ease 0s 1 normal none running shake; }
+
+.primary { width: 100%; height: 58px; border-radius: 19px; background: var(--ink); color: rgb(255, 255, 255); font-weight: 800; font-size: 15px; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 9px; letter-spacing: -0.3px; box-shadow: rgb(0, 0, 0) 0px 4px 0px; }
+
+.primary:active { transform: translateY(3px) scale(0.99); box-shadow: rgb(0, 0, 0) 0px 1px 0px; }
+
+.primary svg { color: var(--lime); }
+
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: rgb(239, 234, 218); border-radius: 16px; padding: 4px; margin-bottom: 14px; }
+
+.seg button { padding: 11px 6px; border-radius: 12px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.seg button.active { background: rgb(255, 255, 255); color: var(--ink); box-shadow: rgba(26, 26, 26, 0.08) 0px 2px 8px; }
+
+.mg-add { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.mg-add .combo { flex: 1 1 0%; }
+
+.mg-add .small-btn { flex: 0 0 auto; }
+
+.mrow { background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; animation: pop .3s var(--spring); }
+
+.mrow b { font-size: 14px; font-weight: 600; }
+
+.mrow span { font-size: 11px; color: var(--muted); margin-left: 8px; }
+
+.del { width: 36px; height: 36px; border-radius: 12px; background: rgb(244, 240, 227); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--ink); }
+
+.del.armed { background: var(--red); color: rgb(255, 255, 255); width: auto; padding: 0px 12px; }
+
+.del[disabled] { opacity: 0.35; }
+
+.rec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+.rrow { display: flex; align-items: center; gap: 12px; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 18px; padding: 13px 14px; margin-bottom: 8px; animation: cardIn .25s var(--ease) both; }
+
+.rrow.min { border-color: rgb(158, 214, 175); box-shadow: rgb(158, 214, 175) 0px 0px 0px 1px; background: rgb(243, 251, 245); }
+
+.rrow .rk { width: 30px; height: 30px; border-radius: 10px; background: rgb(244, 240, 227); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: 0 0 auto; }
+
+.rrow.min .rk { background: var(--green-soft); }
+
+.rrow.min .rk svg { fill: var(--green); stroke: var(--green); }
+
+.rrow .rk svg { width: 15px; height: 15px; fill: var(--ink); }
+
+.rrow .rn { flex: 1 1 0%; min-width: 0px; }
+
+.rrow .rn b { display: block; font-size: 14px; font-weight: 700; letter-spacing: -0.3px; }
+
+.rrow .rn span { font-size: 11px; color: var(--muted); }
+
+.rrow .rp { font-size: 18px; font-weight: 700; letter-spacing: -0.8px; font-variant-numeric: tabular-nums; }
+
+.danger { margin-top: 12px; width: 100%; padding: 13px; border-radius: 15px; font-size: 12px; font-weight: 700; color: rgb(179, 58, 47); background: rgb(255, 237, 234); }
+
+.danger.armed { background: var(--red); color: rgb(255, 255, 255); }
+
+.setting { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; margin-bottom: 20px; }
+
+.setting b { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+
+.setting span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.switch { width: 52px; height: 30px; border-radius: 99px; background: rgb(217, 211, 191); position: relative; flex: 0 0 auto; transition: background 0.25s; }
+
+.switch i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: rgb(255, 255, 255); transition: transform .2s var(--ease); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 3px; }
+
+.switch[aria-checked="true"] { background: var(--green); }
+
+.switch[aria-checked="true"] i { transform: translateX(22px); }
+
+.sub-h { font-size: 14px; font-weight: 700; margin: 0px 0px 10px; }
+
+body.flat *, body.flat ::before, body.flat ::after { animation: auto ease 0s 1 normal none running none !important; transition: none !important; scroll-behavior: auto !important; }
+
+body.flat .card, body.flat .fab, body.flat .bottom-nav, body.flat .balance, body.flat .primary, body.flat .toast, body.flat .modal, body.flat .stat, body.flat .switch i { box-shadow: none !important; }
+
+body.flat .bottom-nav { background: rgb(255, 255, 255); backdrop-filter: none !important; }
+
+body.flat .modal-back { backdrop-filter: none !important; }
+
+body.flat .select-card.selected { outline: rgb(169, 214, 58) solid 2px; outline-offset: -1px; }
+
+body.flat .rrow.min { outline: rgb(158, 214, 175) solid 2px; outline-offset: -1px; box-shadow: none !important; }
+
+body.flat .float { display: none; }
+
+body.flat .selected .check { transform: none; }
+
+.pk-in, #mgInput { text-transform: uppercase; }
+
+.pk-in::placeholder, #mgInput::placeholder { text-transform: none; }
+
+.toast { position: fixed; z-index: 100; left: 50%; bottom: calc(98px + var(--sab)); transform: translate(-50%, 10px); background: var(--ink); color: rgb(255, 255, 255); padding: 13px 18px; border-radius: 17px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .3s var(--ease); display: flex; align-items: center; gap: 9px; max-width: calc(-32px + 100vw); box-shadow: rgba(26, 26, 26, 0.28) 0px 14px 34px; }
+
+.toast.show { opacity: 1; transform: translate(-50%, 0px); }
+
+.toast.win { background: var(--ink); color: rgb(255, 255, 255); }
+
+.toast svg { width: 18px; height: 18px; stroke-width: 3; }
+
+.toast.win svg { fill: var(--lime); stroke: var(--lime); }
+
+@media (min-width: 900px) {
+  body { background: rgb(251, 244, 224); }
+  .sidebar { position: fixed; display: flex; left: 0px; top: 0px; bottom: 0px; width: 260px; background: var(--ink); color: rgb(255, 255, 255); padding: 30px 18px; flex-direction: column; z-index: 30; }
+  .sidebar .brand { font-size: 24px; padding: 0px 12px 28px; }
+  .sidebar .brand span { color: rgb(155, 151, 138); }
+  .side-add { background: var(--cream); color: var(--ink); border-radius: 17px; padding: 15px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 22px; }
+  .side-nav { display: grid; gap: 6px; }
+  .side-item { color: rgb(155, 151, 138); text-align: left; padding: 14px 15px; border-radius: 16px; font-size: 13px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
+  .side-item:hover { color: rgb(255, 255, 255); background: rgba(255, 255, 255, 0.06); }
+  .side-item.active { background: var(--cream); color: var(--ink); }
+  .side-item.active svg { color: var(--ink); }
+  .side-footer { margin-top: auto; color: rgb(119, 115, 106); padding: 15px; font-size: 12px; line-height: 1.6; }
+  .main { margin-left: 260px; width: calc(100% - 260px); padding-bottom: 30px; }
+  .topbar { padding: 30px 42px 10px; justify-content: flex-end; }
+  .topbar .brand { display: none; }
+  .content { padding: 10px 42px 50px; }
+  h1 { font-size: 44px; }
+  .stats { max-width: 620px; }
+  .grid.products { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .modal-back { align-items: center; }
+  .modal { border-radius: 30px; padding: 14px 28px 28px; max-height: 90vh; transform: translateY(8px) scale(0.985); opacity: 0; transition: transform .3s var(--ease),opacity .25s; }
+  .modal-back.open .modal { transform: none; opacity: 1; }
+  .grab { display: none; }
+  .bottom-nav, .fab { display: none; }
+  .toast { bottom: 36px; }
+  .balance { max-width: 560px; }
+  .grid.buy { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .grid.products { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .grid.buy { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (min-width: 861px) {
+  .app { display: block; }
+  .sidebar { width: auto; height: 64px; min-height: 0px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; background: rgba(20, 20, 20, 0.9); box-shadow: rgba(0, 0, 0, 0.28) 0px 14px 42px; backdrop-filter: blur(18px); position: fixed !important; z-index: 9999 !important; inset: auto auto 18px 50% !important; transform: translateX(-50%) !important; }
+  .sidebar .brand, .sidebar .side-add, .sidebar .side-footer { display: none; }
+  .sidebar .side-nav { display: flex; align-items: center; gap: 6px; margin: 0px; }
+  .sidebar .side-item { width: 50px; height: 48px; padding: 0px; margin: 0px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 0px; color: rgba(255, 255, 255, 0.68); transition: transform 0.18s, background 0.18s, color 0.18s; }
+  .sidebar .side-item .i { width: 22px; height: 22px; margin: 0px; }
+  .sidebar .side-item:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); }
+  .sidebar .side-item.active { background: rgba(255, 255, 255, 0.13); color: rgb(255, 255, 255); }
+  .main { margin-left: 0px !important; padding-bottom: 105px; }
+  .bottom-nav { display: none !important; }
+  .fab { bottom: 100px !important; }
+}
+
+@media (min-width: 861px) {
+  .sidebar .side-item { position: relative; }
+  .sidebar .side-item::after { content: attr(data-label); position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%) translateY(4px); opacity: 0; pointer-events: none; white-space: nowrap; padding: 6px 9px; border-radius: 9px; background: rgb(26, 26, 26); color: rgb(255, 255, 255); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; box-shadow: rgba(0, 0, 0, 0.2) 0px 8px 22px; transition: opacity 0.15s, transform 0.15s; }
+  .sidebar .side-item:hover::after { opacity: 1; transform: translateX(-50%) translateY(0px); }
+}
+
+:root { --ink: #171916; --cream: #F7F8F3; --yellow: #FFC400; --lime: #C6F24A; --mist: #E6F3FF; --white: #FFFFFF; --muted: #73786D; --line: #E4E8DE; --r: 22px; --ease: cubic-bezier(.2,.8,.2,1); }
+
+body { background: rgb(247, 248, 243); color: var(--ink); font-family: Sora, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; letter-spacing: -0.15px; }
+
+button, input { font-family: inherit; }
+
+button { touch-action: manipulation; }
+
+.topbar { height: 68px; padding: 12px 18px; }
+
+.brand { font-size: 20px; letter-spacing: -1px; }
+
+.brand span { font-size: 12px; color: rgb(133, 137, 127); letter-spacing: -0.2px; }
+
+.content { padding: 10px 16px 28px; max-width: 900px; }
+
+.hero { margin: 12px 0px 20px; }
+
+h1 { font-size: clamp(30px, 8vw, 40px); letter-spacing: -2px; line-height: 1.04; }
+
+.subtitle { font-size: 13px; line-height: 1.65; color: rgb(110, 116, 104); max-width: 460px; }
+
+.stats { gap: 8px; margin: 18px 0px 22px; }
+
+.stat { border: 0px; border-radius: 18px; padding: 13px 12px; background: rgb(255, 255, 255); box-shadow: rgba(23, 25, 22, 0.03) 0px 2px 8px; }
+
+.stat b { font-size: clamp(17px, 4.8vw, 23px); letter-spacing: -0.9px; }
+
+.stat span { font-size: 10px; line-height: 1.4; display: block; margin-top: 3px; }
+
+.stat.win { background: rgb(23, 25, 22); color: rgb(255, 255, 255); }
+
+.stat.win b { color: var(--lime); }
+
+.search { height: 52px; border: 1px solid rgb(225, 229, 219); border-radius: 16px; box-shadow: rgba(23, 25, 22, 0.02) 0px 2px 8px; margin: 14px 0px 12px; padding: 0px 14px; }
+
+.search:focus-within, .combo:focus-within, .price-input:focus-within { border-color: rgb(23, 25, 22); box-shadow: rgba(198, 242, 74, 0.27) 0px 0px 0px 3px; }
+
+.search input { font-size: 15px; }
+
+.filters { padding-bottom: 7px; }
+
+.chip { padding: 10px 14px; border-color: rgb(225, 229, 219); font-size: 11px; }
+
+.chip.active { background: rgb(23, 25, 22); border-color: rgb(23, 25, 22); color: rgb(255, 255, 255); animation: auto ease 0s 1 normal none running none; }
+
+.section-head { margin: 24px 0px 12px; }
+
+.section-head h2 { font-size: 16px; letter-spacing: -0.5px; }
+
+.link-btn { min-height: 40px; border-radius: 13px; padding: 10px 13px; background: rgb(23, 25, 22); font-size: 11px; }
+
+.grid { gap: 10px; }
+
+.card { border: 1px solid rgb(231, 234, 226); border-radius: 21px; padding: 16px; box-shadow: rgba(23, 25, 22, 0.024) 0px 3px 14px; }
+
+.avatar { width: 44px; height: 44px; border-radius: 14px; }
+
+.p-name { font-size: 14px; letter-spacing: -0.3px; }
+
+.meta, .place { font-size: 11px; color: rgb(119, 125, 113); }
+
+.price { font-size: 27px; }
+
+.best { border-radius: 10px; padding: 7px 9px; }
+
+.small-btn { min-height: 44px; border-radius: 13px; font-size: 11px; padding: 11px 12px; }
+
+.small-btn.light { background: rgb(240, 242, 235); }
+
+.empty { background: rgb(255, 255, 255); border: 1px solid rgb(229, 233, 224); border-radius: 23px; padding: 30px 20px; color: rgb(112, 118, 107); }
+
+.empty strong { font-size: 18px; letter-spacing: -0.7px; }
+
+.empty .small-btn { margin-top: 14px; }
+
+.fab { right: 16px; bottom: calc(92px + var(--sab)); width: 56px; height: 56px; border-radius: 19px; background: var(--lime); color: rgb(23, 25, 22); box-shadow: rgba(23, 25, 22, 0.125) 0px 8px 22px; }
+
+.fab svg { stroke-width: 2.5; }
+
+.bottom-nav { left: 10px; right: 10px; bottom: calc(9px + var(--sab)); height: 67px; border: 1px solid rgb(228, 232, 222); border-radius: 22px; background: rgba(255, 255, 255, 0.96); box-shadow: rgba(23, 25, 22, 0.07) 0px 8px 30px; padding: 5px; }
+
+.nav-pill { background: rgb(23, 25, 22); border-radius: 17px; }
+
+.nav-item { font-size: 9px; gap: 3px; color: rgb(125, 130, 120); }
+
+.nav-item svg { font-size: 19px; }
+
+.nav-item.active svg { color: var(--lime); }
+
+.balance { background: rgb(23, 25, 22); border-radius: 25px; padding: 20px; margin: 8px 0px 22px; box-shadow: none; }
+
+.balance label { font-size: 11px; color: rgb(196, 200, 189); }
+
+.balance-row { font-size: 29px; }
+
+.balance input { font-size: 32px; min-width: 0px; }
+
+.quick-money { gap: 7px; }
+
+.quick-money button { border: 1px solid rgba(255, 255, 255, 0.125); background: rgba(255, 255, 255, 0.05); border-radius: 11px; padding: 9px 12px; font-size: 11px; }
+
+.meter { height: 7px; }
+
+.meter-msg { font-size: 11px; }
+
+.sim-total { font-size: 12px; }
+
+.sim-total strong { font-size: 18px; }
+
+.select-card { gap: 11px; padding: 13px; border-radius: 17px; min-height: 74px; }
+
+.select-card.selected { background: rgb(244, 251, 228); border-color: rgb(169, 214, 58); box-shadow: rgb(169, 214, 58) 0px 0px 0px 1px inset; }
+
+.check { width: 24px; height: 24px; border-radius: 8px; }
+
+.sel-price { font-size: 14px; letter-spacing: -0.4px; }
+
+.purchase-info { flex: 1 1 0%; min-width: 0px; }
+
+.qty-control { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; margin-top: 9px; }
+
+.qty-control button { width: 34px; height: 34px; border-radius: 11px; background: rgb(240, 242, 235); font-size: 19px; font-weight: 600; display: grid; place-items: center; }
+
+.qty-control button:disabled { opacity: 0.35; }
+
+.qty-control strong { min-width: 16px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.buy-card-main { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0px; }
+
+.buy-card-body { flex: 1 1 0%; min-width: 0px; }
+
+.buy-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.buy-card-price { font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+.buy-card-meta { font-size: 10px; color: rgb(119, 125, 113); margin-top: 3px; }
+
+.buy-qty-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgb(233, 236, 229); }
+
+.qty-label { font-size: 10px; color: rgb(119, 125, 113); }
+
+.modal-back { background: rgba(16, 19, 15, 0.48); backdrop-filter: blur(8px); }
+
+.modal { background: rgb(247, 248, 243); border-radius: 28px 28px 0px 0px; padding: 10px 18px calc(24px + var(--sab)); box-shadow: rgba(23, 25, 22, 0.086) 0px -12px 40px; }
+
+.grab { background: rgb(212, 217, 207); }
+
+.modal h2 { font-size: 21px; letter-spacing: -1px; }
+
+.close { width: 42px; height: 42px; border: 0px; background: rgb(236, 239, 231); border-radius: 14px; }
+
+.field { margin-bottom: 18px; }
+
+.field > label { font-size: 12px; }
+
+.combo { height: 52px; border-radius: 15px; border-color: rgb(226, 230, 220); }
+
+.opt { border-radius: 12px; border-color: rgb(228, 232, 222); font-size: 12px; }
+
+.chosen { border-radius: 14px; }
+
+.price-input { height: 64px; border-radius: 17px; }
+
+.price-input input { font-size: 30px; }
+
+.primary { height: 56px; border-radius: 16px; background: rgb(23, 25, 22); box-shadow: none; font-size: 14px; }
+
+.primary:active { transform: scale(0.99); box-shadow: none; }
+
+.primary svg { color: var(--lime); }
+
+.seg { background: rgb(236, 239, 231); border-radius: 14px; }
+
+.seg button.active { box-shadow: rgba(23, 25, 22, 0.063) 0px 1px 4px; }
+
+.setting { border: 1px solid rgb(228, 232, 222); border-radius: 16px; }
+
+.toast { border-radius: 14px; box-shadow: rgba(23, 25, 22, 0.125) 0px 8px 28px; font-size: 12px; }
+
+.tutorial-back { z-index: 100; align-items: center; padding: 16px; }
+
+.tutorial-modal { width: min(100%, 520px); max-height: 90dvh; overflow: auto; border-radius: 28px; padding: 24px; background: rgb(247, 248, 243); }
+
+.tutorial-mark { font-weight: 900; letter-spacing: -1px; font-size: 16px; margin-bottom: 18px; }
+
+.tutorial-mark span { font-size: 9px; letter-spacing: 1px; color: rgb(123, 129, 117); margin-left: 8px; }
+
+.tutorial-modal h2 { font-size: clamp(25px, 7vw, 32px); line-height: 1.08; letter-spacing: -1.5px; margin: 0px 0px 10px; }
+
+.tutorial-intro { font-size: 13px; color: rgb(110, 116, 104); line-height: 1.6; margin: 0px 0px 18px; }
+
+.tutorial-step { display: flex; align-items: flex-start; gap: 12px; padding: 13px 0px; border-top: 1px solid rgb(226, 230, 220); }
+
+.tutorial-step i { font-style: normal; display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 11px; background: rgb(198, 242, 74); color: rgb(23, 25, 22); font-size: 13px; font-weight: 800; }
+
+.tutorial-step b, .tutorial-step span { display: block; }
+
+.tutorial-step b { font-size: 13px; margin: 1px 0px 4px; }
+
+.tutorial-step span { font-size: 11px; line-height: 1.55; color: rgb(113, 119, 107); }
+
+.tutorial-start { margin-top: 12px; }
+
+.onboard { background: rgb(23, 25, 22); color: rgb(255, 255, 255); border-radius: 23px; padding: 18px; margin: 0px 0px 18px; position: relative; overflow: hidden; }
+
+.onboard::after { content: ""; position: absolute; right: -35px; top: -48px; width: 130px; height: 130px; border: 24px solid rgba(198, 242, 74, 0.094); border-radius: 50%; pointer-events: none; }
+
+.onboard-kicker { font-size: 10px; color: var(--lime); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+.onboard h2 { font-size: 18px; letter-spacing: -0.7px; line-height: 1.2; margin: 7px 0px; }
+
+.onboard p { font-size: 11px; color: rgb(196, 201, 189); line-height: 1.6; margin: 0px 0px 14px; max-width: 340px; }
+
+.onboard-steps { display: grid; gap: 8px; }
+
+.onboard-step { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.043); border: 1px solid rgba(255, 255, 255, 0.07); padding: 10px 11px; border-radius: 13px; font-size: 11px; color: rgb(243, 245, 239); }
+
+.onboard-step i { font-style: normal; width: 25px; height: 25px; border-radius: 9px; display: grid; place-items: center; background: var(--lime); color: rgb(23, 25, 22); font-weight: 800; flex: 0 0 auto; }
+
+.onboard-step.done { opacity: 0.62; }
+
+.onboard-step.done i { background: rgb(255, 255, 255); }
+
+.onboard-cta { margin-top: 13px; width: 100%; min-height: 45px; border-radius: 13px; background: var(--lime); color: rgb(23, 25, 22); font-size: 12px; font-weight: 800; }
+
+@media (min-width: 700px) {
+  .content { padding: 12px 28px 40px; }
+  .grid.products { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .grid.buy { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .modal { border-radius: 26px; max-width: 560px; padding: 22px 26px 26px; }
+  .modal-back { align-items: center; }
+  .grab { display: none; }
+}
+
+@media (min-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0px; width: 100%; }
+  .topbar { padding: 24px 28px 8px; }
+  .topbar .brand { display: flex; }
+  .content { max-width: 1000px; }
+  .bottom-nav { display: grid; }
+  .fab { display: grid; }
+  .grid.products { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .grid.buy { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: auto ease 0s 1 normal none running none !important; transition: none !important; }
+}
+
+:root { --glass-line: rgba(255,248,230,.62); --glass-white: rgba(255,255,255,.64); --glass-ink: rgba(26,26,26,.82); --glass-shadow: 0 14px 42px rgba(26,26,26,.10); }
+
+body { background: radial-gradient(ellipse at 12% 0%,rgba(198,242,74,.13),transparent 34%),radial-gradient(ellipse at 100% 20%,rgba(230,243,255,.72),transparent 30%),var(--cream); }
+
+.topbar { position: relative; z-index: 5; }
+
+.icon-btn { background: rgba(255, 255, 255, 0.58); border-color: rgba(26, 26, 26, 0.08); backdrop-filter: blur(18px) saturate(150%); box-shadow: rgba(26, 26, 26, 0.05) 0px 5px 18px; }
+
+.card, .stat, .champ, .search, .chip, .setting, .empty { backdrop-filter: blur(16px) saturate(145%); }
+
+.card { background: rgba(255, 255, 255, 0.72); border-color: rgba(255, 255, 255, 0.86); box-shadow: rgba(26, 26, 26, 0.043) 0px 8px 28px, rgba(255, 255, 255, 0.88) 0px 1px 0px inset; }
+
+.stat { background: rgba(255, 255, 255, 0.68); border-color: rgba(255, 255, 255, 0.86); box-shadow: rgba(26, 26, 26, 0.035) 0px 6px 20px, rgba(255, 255, 255, 0.9) 0px 1px 0px inset; }
+
+.stat.win { background: rgba(26, 26, 26, 0.94); border-color: rgba(26, 26, 26, 0.65); backdrop-filter: blur(18px); }
+
+.champ { background: rgba(255, 255, 255, 0.64); border-color: rgba(255, 255, 255, 0.86); }
+
+.champ:first-child { background: rgba(198, 242, 74, 0.34); border-color: rgba(160, 205, 45, 0.42); }
+
+.search { background: rgba(255, 255, 255, 0.66); border-color: rgba(255, 255, 255, 0.92); box-shadow: rgba(255, 255, 255, 0.9) 0px 1px 0px inset, rgba(26, 26, 26, 0.024) 0px 5px 18px; }
+
+.chip { background: rgba(255, 255, 255, 0.58); border-color: rgba(26, 26, 26, 0.07); }
+
+.chip.active { background: rgba(26, 26, 26, 0.94); border-color: rgba(26, 26, 26, 0.7); box-shadow: rgba(26, 26, 26, 0.12) 0px 5px 14px; }
+
+.bottom-nav { background: rgba(255, 248, 230, 0.7) !important; border: 1px solid rgba(255, 255, 255, 0.85) !important; box-shadow: rgba(26, 26, 26, 0.13) 0px 12px 36px, rgba(255, 255, 255, 0.95) 0px 1px 0px inset !important; backdrop-filter: blur(26px) saturate(180%) !important; border-radius: 25px !important; }
+
+.nav-pill { box-shadow: rgba(26, 26, 26, 0.16) 0px 4px 12px; background: rgba(26, 26, 26, 0.96) !important; }
+
+.fab { border: 1px solid rgba(255, 255, 255, 0.8); backdrop-filter: blur(18px); background: rgba(198, 242, 74, 0.88) !important; color: var(--ink) !important; box-shadow: rgba(26, 26, 26, 0.16) 0px 10px 28px, rgba(255, 255, 255, 0.75) 0px 1px 0px inset !important; }
+
+.modal-back { background: rgba(26, 26, 26, 0.32) !important; backdrop-filter: blur(12px) saturate(120%) !important; }
+
+.modal, .tutorial-modal { border: 1px solid rgba(255, 255, 255, 0.82); background: rgba(255, 248, 230, 0.91) !important; box-shadow: rgba(26, 26, 26, 0.22) 0px 24px 80px, rgba(255, 255, 255, 0.92) 0px 1px 0px inset !important; backdrop-filter: blur(28px) saturate(160%) !important; }
+
+.close { background: rgba(26, 26, 26, 0.06) !important; border: 1px solid rgba(26, 26, 26, 0.05) !important; }
+
+.combo, .opt, .price-input, .seg, .setting { background: rgba(255, 255, 255, 0.58) !important; border-color: rgba(26, 26, 26, 0.09) !important; }
+
+.primary { background: rgba(26, 26, 26, 0.96) !important; color: var(--cream) !important; box-shadow: rgba(26, 26, 26, 0.12) 0px 7px 18px !important; }
+
+.primary svg { color: var(--lime) !important; }
+
+.toast { backdrop-filter: blur(20px); background: rgba(26, 26, 26, 0.92) !important; color: rgb(255, 255, 255) !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .bottom-nav, .fab, .modal, .tutorial-modal, .card, .stat, .search, .chip { backdrop-filter: none !important; }
+}
+
+@media (max-width: 420px) {
+  .bottom-nav { left: 8px; right: 8px; bottom: calc(8px + var(--sab)); }
+  .card { box-shadow: rgba(26, 26, 26, 0.04) 0px 5px 20px, rgba(255, 255, 255, 0.8) 0px 1px 0px inset; }
+}
+/* ===== WISE HUD OVERRIDE ===== */
+:root{--ink:#0E0F0C;--cream:#fff;--white:#fff;--yellow:#FFC400;--lime:#FFC400;--mist:#FFF1BF;--muted:#454745;--line:rgba(14,15,12,.12);--green:#7A5A00;--green-soft:#FFF1BF;--red:#A8200D;--red-soft:#FFE8E4;--lime-soft:#FFF1BF;--sun-soft:#F2F4EF;--r:24px;--wg:#FFC400;--wf:#1A1A1A;--wbg:#F2F4EF;--wsoft:#E8EBE6;--ease:cubic-bezier(.2,.8,.2,1)}
+body,body.flat{background:#fff!important;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:-.01em}
+::selection{background:var(--wg);color:var(--wf)}
+:focus-visible{outline:3px solid var(--wf);outline-offset:2px}
+button{transition:transform .15s var(--ease),background .2s,color .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+.brand{font-weight:900;font-style:italic;letter-spacing:-.05em;color:var(--wf)}
+.brand span{font-style:normal;font-weight:600;color:var(--muted);letter-spacing:-.02em}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.icon-btn{border-radius:999px;border:0;background:var(--wbg);color:var(--wf)}
+.icon-btn:hover{background:var(--wsoft)}
+h1{font-weight:900;font-size:clamp(40px,12vw,68px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;color:var(--ink)}
+.subtitle{color:var(--muted);font-weight:500;font-size:15px;letter-spacing:-.01em}
+.stat,.stat.win{border:0;box-shadow:none!important;backdrop-filter:none!important;border-radius:var(--r);background:var(--wbg)}
+.stat b{font-weight:900;letter-spacing:-.04em;color:var(--wf)}
+.stat span{color:var(--muted)}
+.stat.win{background:var(--wf)!important;border:0}
+.stat.win b{color:var(--wg)}
+.stat.win span{color:rgba(255,255,255,.75)}
+.search,.combo,.price-input{background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:none!important;backdrop-filter:none!important}
+.search:focus-within,.combo:focus-within,.price-input:focus-within{border-color:var(--wf);box-shadow:0 0 0 3px rgba(255,196,0,.55)!important}
+.search svg{color:var(--wf)}
+.chip{background:var(--wbg);border:0;color:var(--ink);font-weight:700;border-radius:999px;box-shadow:none!important;backdrop-filter:none!important}
+.chip:hover{background:var(--wsoft)}
+.chip.active{background:var(--wg)!important;color:var(--wf)!important;border:0!important;box-shadow:none!important}
+.section-head h2{font-weight:900;letter-spacing:-.03em}
+.link-btn,.small-btn.yellow,.side-add,.mg-add .small-btn{background:var(--wg)!important;color:var(--wf)!important;border-radius:999px;font-weight:700;box-shadow:none}
+.link-btn:hover,.small-btn.yellow:hover,.side-add:hover,.primary:hover:not(:disabled){transform:scale(1.04)}
+.link-btn[style]{background:var(--wsoft)!important;color:var(--ink)!important}
+.small-btn,.small-btn.light{background:var(--wsoft);color:var(--ink);border-radius:999px;font-weight:700}
+.card{background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r);box-shadow:none!important;backdrop-filter:none!important}
+.card:hover{border-color:rgba(14,15,12,.28)}
+.avatar{border-radius:50%;background:var(--mist)!important;color:var(--wf)!important;font-weight:800}
+.p-name{font-weight:700;letter-spacing:-.02em}
+.price,.p-price,.sel-price,.buy-card-price,.rrow .rp{font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.best,.tag-min{background:var(--mist);color:var(--green);border-radius:999px;font-weight:700}
+.tag-max,.worst-line{color:var(--red)}
+.tag-max{background:var(--red-soft);border-radius:999px}
+.t-good{color:var(--green)}.t-bad{color:var(--red)}
+.champ{background:var(--wbg)!important;border:0!important;border-radius:var(--r);box-shadow:none!important}
+.champ:first-child{background:var(--wf)!important;color:#fff}
+.champ:first-child b{color:var(--wg)}
+.champ:first-child span{color:rgba(255,255,255,.75)}
+.empty{background:var(--wbg);border:0;border-radius:var(--r);color:var(--muted);backdrop-filter:none!important;box-shadow:none!important}
+.empty strong{color:var(--wf);font-weight:800;letter-spacing:-.02em}
+.balance{background:var(--wf)!important;border-radius:28px;color:#fff;box-shadow:none!important}
+.balance label{color:var(--wg);font-weight:700}
+.balance-row span,.balance input{color:#fff;font-weight:900;letter-spacing:-.04em}
+.balance input::placeholder{color:rgba(255,255,255,.35)}
+.quick-money button{background:rgba(255,196,0,.16);color:var(--wg);border:0;border-radius:999px;font-weight:700}
+.quick-money button:hover{background:var(--wg);color:var(--wf)}
+.meter{background:rgba(255,255,255,.16);border-radius:99px}
+.meter-msg{color:rgba(255,255,255,.78)}
+.sim-total{color:rgba(255,255,255,.78)}
+.sim-total strong{font-weight:900;letter-spacing:-.03em}
+.select-card.selected{background:#FFF9E0!important;border-color:var(--wf)!important;box-shadow:inset 0 0 0 1px var(--wf)!important}
+.check{border-radius:50%}
+.selected .check{background:var(--wg)!important;color:var(--wf)!important;border-color:var(--wg)!important}
+.qty-control button{border-radius:50%;background:var(--wsoft);color:var(--wf);font-weight:700}
+.qty-control button:hover:not(:disabled){background:var(--wg)}
+.qty-control strong{font-weight:900}
+.primary{height:56px;border-radius:999px!important;background:var(--wg)!important;color:var(--wf)!important;box-shadow:none!important;font-weight:800;letter-spacing:-.01em}
+.primary:disabled{background:var(--wsoft)!important;color:#868685!important;transform:none}
+.bottom-nav{background:rgba(255,255,255,.94)!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(14,15,12,.14)!important;backdrop-filter:blur(16px)!important}
+.nav-pill{background:var(--wg)!important;border-radius:999px!important;box-shadow:none!important}
+.nav-item{color:var(--muted);font-weight:700}
+.nav-item.active,.nav-item.active svg{color:var(--wf)!important}
+.fab{background:var(--wg)!important;color:var(--wf)!important;border:0!important;border-radius:50%!important;box-shadow:0 10px 26px rgba(26,26,26,.28)!important;backdrop-filter:none!important}
+.sidebar{background:var(--wf)!important;color:#fff}
+.sidebar .brand{color:var(--wg)}
+.sidebar .brand span{color:rgba(255,255,255,.7)}
+.side-item{color:rgba(255,255,255,.78);border-radius:999px;font-weight:700}
+.side-item:hover{background:rgba(255,255,255,.08)!important;color:#fff}
+.side-item.active,.sidebar .side-item.active{background:var(--wg)!important;color:var(--wf)!important}
+.side-item.active svg{color:var(--wf)}
+.side-footer{color:rgba(255,255,255,.6)}
+.modal-back{background:rgba(14,15,12,.5);backdrop-filter:blur(4px)}
+.modal,.tutorial-modal{background:#fff!important;box-shadow:none;color:var(--ink)}
+@media(min-width:700px){.modal,.tutorial-modal{border-radius:32px!important}}
+.tutorial-modal{border-radius:32px}
+.grab{background:var(--wsoft)}
+.modal h2,.tutorial-modal h2{font-weight:900;letter-spacing:-.04em;line-height:.95;color:var(--ink)}
+.close{border-radius:50%;background:var(--wbg);color:var(--wf)}
+.close:hover{background:var(--wsoft)}
+.field>label,.sub-h{font-weight:800;color:var(--wf);letter-spacing:-.01em}
+.opt:hover{background:var(--wbg)}
+.opt.new{color:var(--wf)}
+.chosen{background:var(--mist);border-radius:16px;color:var(--wf)}
+.chosen .ok{background:var(--wg);color:var(--wf)}
+.seg{background:var(--wbg);border-radius:999px;border:0}
+.seg button{border-radius:999px;font-weight:700}
+.seg button.active{background:var(--wf)!important;color:var(--wg)!important;box-shadow:none}
+.setting{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:none}
+.switch{background:var(--wsoft);border-radius:999px}
+.switch[aria-checked="true"]{background:var(--wf)}
+.switch[aria-checked="true"] i{background:var(--wg)}
+.rrow.min{background:var(--mist);border-color:transparent}
+.rrow.min .rk{background:var(--wg);color:var(--wf)}
+.del,.danger{color:var(--red)}
+.toast{background:var(--wf)!important;color:#fff!important;border-radius:16px;font-weight:600;backdrop-filter:none!important}
+.toast.win{background:var(--wg)!important;color:var(--wf)!important}
+.tutorial-mark{color:var(--wf);font-weight:900;font-style:italic;letter-spacing:-.05em}
+.tutorial-mark span{font-style:normal;color:var(--muted);font-weight:700}
+.tutorial-step i{background:var(--wg)!important;color:var(--wf)!important;border-radius:50%;font-style:normal;font-weight:900}
+.tutorial-step b{font-weight:800}
+.onboard{background:var(--wf)!important;color:#fff;border-radius:28px}
+.onboard-kicker{color:var(--wg)}
+.onboard-step.done i{background:var(--wg);color:var(--wf)}
+
+
+/* ===== FIX: navegação em todas as larguras ===== */
+.sidebar{display:none!important}
+.bottom-nav{display:grid!important}
+.fab{display:grid!important}
+.main{margin-left:0!important;width:100%!important}
+@media(min-width:900px){
+  .topbar{padding:20px 28px 8px;justify-content:space-between}
+  .topbar .brand{display:flex!important}
+  .content{max-width:1000px;padding:12px 28px 40px}
+  .bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(560px,calc(100% - 32px))}
+  .fab{right:max(24px,calc(50% - 500px))!important;bottom:100px!important}
+}
+.price-input input::placeholder,.search input::placeholder,.combo input::placeholder,.pk-in::placeholder,#mgInput::placeholder{color:#868685}
+.hero{padding-top:8px}
+.select-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:none;backdrop-filter:none}
+.buy-qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+
+/* Conta, sincronização e instalação PWA */
+.topbar{display:flex;gap:12px;align-items:center}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.sync-status{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;background:#F2F4EF;color:#454745;font-size:10px;font-weight:700;white-space:nowrap}
+.sync-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#9A9D98}
+.sync-status[data-state="synced"]:before{background:#168044}
+.sync-status[data-state="pending"]:before{background:#D18C00}
+.sync-status[data-state="offline"]:before{background:#A8200D}
+.install-btn{padding:9px 13px;border-radius:999px;background:#FFC400;color:#1A1A1A;font-size:11px;font-weight:800}
+.install-btn[hidden]{display:none}
+.auth-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:#fff}
+.auth-gate[hidden]{display:none}
+.auth-panel{width:min(100%,420px);padding:30px 24px;border:1px solid rgba(14,15,12,.1);border-radius:30px;background:#fff}
+.auth-mark{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-.06em;margin-bottom:36px}
+.auth-mark span{font-style:normal;font-size:12px;font-weight:700;letter-spacing:-.02em;color:#777;margin-left:7px}
+.auth-panel h1{font-size:clamp(32px,9vw,42px);line-height:.98;letter-spacing:-.055em;text-transform:none;margin:0 0 13px}
+.auth-panel p{font-size:14px;line-height:1.65;color:#555;margin:0 0 24px}
+.google-btn{width:100%;min-height:54px;border:1px solid #DADCE0;border-radius:999px;background:#fff;color:#202124;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.google-btn:hover{background:#F8F9FA}
+.google-g{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:900;font-size:16px;color:#4285F4;border:1px solid #E5E7EB}
+.auth-error{min-height:22px;margin:13px 2px 0!important;color:#A8200D!important;font-size:12px!important}
+.auth-foot{font-size:11px!important;color:#777!important;margin:22px 0 0!important}
+body.auth-locked .app,body.auth-locked .fab,body.auth-locked .bottom-nav{visibility:hidden;pointer-events:none}
+.account-box{padding:14px 15px;margin:8px 0 18px;background:#F2F4EF;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-box b,.account-box span{display:block;overflow-wrap:anywhere}
+.account-box b{font-size:12px}
+.account-box span{font-size:11px;color:#666;margin-top:3px}
+.account-box button{padding:9px 12px;background:#fff;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+#syncDetails{font-size:11px;color:#6A6D68;margin:0 0 18px}
+@media(max-width:420px){.sync-status{font-size:9px;padding:7px 9px}.install-btn{font-size:10px;padding:8px 10px}.topbar-actions{gap:6px}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"></path><circle cx="7.5" cy="7.5" r="1.2"></circle></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.7 11.4a2 2 0 002 1.6h8a2 2 0 002-1.5L21.5 7H6"></path></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"></path></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"></path></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></symbol>
+</defs></svg>
+
+<section class="auth-gate" id="authGate" aria-label="Acesso ao ORFIN Menor Preço">
+  <div class="auth-panel">
+    <div class="auth-mark">ORFIN <span>menor preço</span></div>
+    <h1>Seus preços, em qualquer lugar.</h1>
+    <p>Entre com sua conta Google para manter seus produtos, preços e compras salvos e sincronizados entre seus dispositivos.</p>
+    <button class="google-btn" id="googleSignIn" type="button"><span class="google-g">G</span> Continuar com Google</button>
+    <p class="auth-error" id="authError" role="status" aria-live="polite"></p>
+    <p class="auth-foot">Depois do primeiro acesso, o ORFIN mantém seus dados neste aparelho e funciona offline. A sincronização com a nuvem acontece quando a conexão voltar.</p>
+  </div>
+</section>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ORFIN <span>menor preço</span></div>
+  <button class="side-add" data-act="add"><svg class="i"><use href="#i-plus"></use></svg>Registrar preço</button>
+  <nav class="side-nav">
+    <button class="side-item active" data-view="produtos" data-label="Produtos"><svg class="i"><use href="#i-box"></use></svg>Produtos</button>
+    <button class="side-item" data-view="menor" data-label="Menor preço"><svg class="i"><use href="#i-tag"></use></svg>Menor Preço</button>
+    <button class="side-item" data-view="compra" data-label="Minha compra"><svg class="i"><use href="#i-cart"></use></svg>Minha Compra</button>
+    <button class="side-item" data-view="historico" data-label="Histórico"><svg class="i"><use href="#i-clock"></use></svg>Histórico</button>
+  </nav>
+  <div class="side-footer">Eu registro uma vez.<br>O ORFIN lembra por mim.</div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div class="brand">ORFIN <span>menor preço</span></div><div class="topbar-actions"><span class="sync-status" id="syncStatus" data-state="offline">Offline</span><button class="install-btn" id="installBtn" type="button">Instalar</button><button class="icon-btn" data-act="manage" aria-label="Configurações"><svg class="i"><use href="#i-gear"></use></svg></button></div></header>
+<div class="content">
+
+<section class="view active" id="view-produtos">
+  <div class="hero"><h1>Produtos</h1><p class="subtitle">Sua memória de preços. Cadastre uma vez, depois é só tocar.</p></div>
+  <div class="stats" id="stats"></div>
+  <div class="search"><svg class="i"><use href="#i-search"></use></svg><input id="searchProducts" placeholder="Buscar produto, marca, categoria ou local..." autocomplete="off"></div>
+  <div id="categoryFilters" class="filters"></div>
+  <div class="section-head"><h2>Seus produtos</h2><button class="link-btn" data-act="add"><svg class="i"><use href="#i-plus"></use></svg>Adicionar</button></div>
+  <div id="productsGrid" class="grid products stagger"><div class="empty"><strong>Sua memória de preços começa aqui</strong>Registre o primeiro produto e o ORFIN passa a lembrar por você.<br><button class="small-btn yellow" data-act="add"><svg class="i "><use href="#i-plus"></use></svg>Registrar primeiro preço</button></div></div>
+</section>
+
+<section class="view" id="view-menor">
+  <div class="hero"><h1>Menor Preço</h1><p class="subtitle">O menor preço que você já encontrou de cada produto, e onde.</p></div>
+  <div id="champs" class="champs"></div>
+  <div class="search"><svg class="i"><use href="#i-search"></use></svg><input id="searchBest" placeholder="Buscar..." autocomplete="off"></div>
+  <div id="bestGrid" class="grid products"><div class="empty"><strong>Ainda não há preços</strong>Quando você registrar, o menor preço de cada produto aparece aqui.</div></div>
+</section>
+
+<section class="view" id="view-compra">
+  <div class="hero"><h1>Minha Compra</h1><p class="subtitle">Informe seu orçamento, depois use + e − para montar a compra com quantos itens quiser.</p></div>
+  <div class="balance" id="balanceCard">
+    <label>Quanto você tem?</label>
+    <div class="balance-row"><span>R$</span><input id="balanceInput" inputmode="numeric" placeholder="0,00" autocomplete="off"></div>
+    <div class="quick-money"><button data-act="money" data-v="50">R$ 50</button><button data-act="money" data-v="100">R$ 100</button><button data-act="money" data-v="200">R$ 200</button><button data-act="money" data-v="300">R$ 300</button></div>
+    <div class="meter"><i id="meterBar" style="width: 0%; background: var(--lime);"></i></div>
+    <div class="meter-msg" id="meterMsg">Digite quanto você tem para começar.</div>
+    <div class="sim-total"><span>No carrinho <b id="selCount" style="color:var(--lime)">0</b></span><strong id="selectedTotal">R$&nbsp;0,00</strong></div>
+    <div class="sim-total"><span>Saldo restante</span><strong id="remaining" style="color: rgb(255, 255, 255);">R$&nbsp;0,00</strong></div>
+  </div>
+  <div class="section-head"><h2>Monte sua compra</h2><button class="link-btn" data-act="clearsel" style="background:#EFEADA;color:var(--ink)">Limpar</button></div>
+  <div class="buy-tools" style="margin-bottom:12px"><div class="search"><svg class="i"><use href="#i-search"></use></svg><input id="searchBuy" placeholder="Buscar produto..." autocomplete="off"></div></div>
+  <div id="purchaseGrid" class="grid buy"><div class="empty"><strong>Nenhum produto disponível</strong>Registre preços para começar a simular.</div></div>
+  <button class="primary" id="savePurchaseBtn" data-act="savepurchase" style="margin-top:16px" disabled="">Salvar compra no histórico</button>
+</section>
+
+<section class="view" id="view-historico">
+  <div class="hero"><h1>Histórico</h1><p class="subtitle">Só as compras que você salvar aparecerão aqui.</p></div>
+  <div class="search"><svg class="i"><use href="#i-search"></use></svg><input id="searchHist" placeholder="Buscar..." autocomplete="off"></div>
+  <div id="historyGrid" class="grid"><div class="empty"><strong>Nenhuma compra salva ainda</strong>Quando você montar uma compra e tocar em “Salvar compra no histórico”, ela aparecerá aqui.</div></div>
+</section>
+
+</div></main></div>
+
+<button class="fab" data-act="add" id="fab" aria-label="Registrar preço"><svg class="i"><use href="#i-plus"></use></svg></button>
+<nav class="bottom-nav" id="bnav"><span class="nav-pill" id="navPill" style="transform: translateX(0px);"></span>
+  <button class="nav-item active" data-view="produtos"><svg class="i"><use href="#i-box"></use></svg>Produtos</button>
+  <button class="nav-item" data-view="menor"><svg class="i"><use href="#i-tag"></use></svg>Menor preço</button>
+  <button class="nav-item" data-view="compra"><svg class="i"><use href="#i-cart"></use></svg>Compra</button>
+  <button class="nav-item" data-view="historico"><svg class="i"><use href="#i-clock"></use></svg>Histórico</button>
+</nav>
+
+<!-- Registrar -->
+<div class="modal-back" id="addModal" data-act="backdrop"><div class="modal">
+  <div class="grab"></div>
+  <div class="modal-head"><h2>Registrar preço</h2><button class="close" data-act="close" data-m="addModal" aria-label="Fechar"><svg class="i"><use href="#i-x"></use></svg></button></div>
+  <div class="field" id="f-product"><label>Produto</label><div class="picker" id="pk-product"></div></div>
+  
+  <div class="field" id="f-place"><label>Onde encontrou</label><div class="picker" id="pk-place"></div></div>
+  <div class="field" id="f-price"><label>Preço</label><div class="price-input"><span>R$</span><input id="priceInput" inputmode="numeric" placeholder="0,00" autocomplete="off"></div></div>
+  <button class="primary" id="saveBtn" data-act="save"><svg class="i"><use href="#i-check"></use></svg>Salvar registro</button>
+</div></div>
+
+<!-- Registros do produto -->
+<div class="modal-back" id="recModal" data-act="backdrop"><div class="modal"><div class="grab"></div><div id="recBody"></div></div></div>
+
+<!-- Cadastros -->
+<div class="modal-back" id="manageModal" data-act="backdrop"><div class="modal"><div class="grab"></div>
+  <div class="modal-head"><h2>Configurações</h2><button class="close" data-act="close" data-m="manageModal" aria-label="Fechar"><svg class="i"><use href="#i-x"></use></svg></button></div>
+  <div class="account-box"><div><b id="accountName">Conta conectada</b><span id="accountEmail">—</span></div><button data-act="signout" type="button">Sair</button></div>
+  <p id="syncDetails">Os dados são sincronizados quando há conexão.</p>
+  <div class="setting"><div><b>Modo flat</b><span>Sem animações, sombras nem confete. Mais calmo para os olhos.</span></div><button class="switch" id="flatSw" data-act="flat" role="switch" aria-checked="false" aria-label="Modo flat"><i></i></button></div>
+  <div class="sub-h">Seus dados</div>
+  <div class="setting"><div><b>Exportar backup</b><span>Salve produtos, preços, locais, cadastros e histórico de compras em um arquivo JSON.</span></div><button class="small-btn yellow" data-act="exportdata" type="button">Exportar</button></div>
+  <div class="setting"><div><b>Importar backup</b><span>Restaure um backup anterior. Os dados atuais serão substituídos.</span></div><button class="small-btn" data-act="importdata" type="button">Importar</button></div>
+  
+  <p class="meta" style="margin:-8px 2px 20px">Dica: exporte seus dados regularmente e guarde o arquivo em um lugar seguro.</p>
+  <div class="sub-h">Cadastros</div><div class="seg" id="mgSeg"></div>
+  <div class="mg-add"><div class="combo"><svg class="i"><use href="#i-search"></use></svg><input id="mgInput" autocomplete="off"></div><button class="small-btn yellow" id="mgAddBtn" data-act="mgadd"><svg class="i"><use href="#i-plus"></use></svg>Novo</button></div>
+  <div id="mgList"></div>
+</div></div>
+
+<!-- Tutorial de primeira entrada -->
+<div class="modal-back tutorial-back" id="tutorialModal"><div class="modal tutorial-modal">
+  <div class="tutorial-mark">ORFIN <span>GUIA RÁPIDO</span></div>
+  <h2>Compare. Escolha. Economize.</h2>
+  <p class="tutorial-intro">O ORFIN guarda os preços para você não precisar confiar só na memória.</p>
+  <div class="tutorial-step"><i>1</i><div><b>Registre um preço</b><span>Digite o produto, o mercado e o valor. Pode apertar Enter para avançar.</span></div></div>
+  <div class="tutorial-step"><i>2</i><div><b>Compare os locais</b><span>Registre o mesmo produto em outros lugares e veja onde está mais barato.</span></div></div>
+  <div class="tutorial-step"><i>3</i><div><b>Monte sua compra</b><span>Use + e − para escolher vários produtos e quantidades. Salve a compra para ela aparecer no histórico.</span></div></div>
+  <button class="primary tutorial-start" data-act="tutorialdone">Entendi, vamos começar</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script>
+(()=>{
+const KEY='orfin_menor_preco_v1',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fdate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'2-digit'});
+const ic=n=>`<svg class="i"><use href="#i-${n}"></use></svg>`;
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const SUPABASE_URL='https://fumbsnrmccbyyccczpbo.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_J24MGWPOnNAcJEgM4HdRDg_lJKXQekw';
+const CLOUD_TABLE='orfin_menor_preco_data';
+let supabaseClient=null,currentUser=null,syncChannel=null,syncTimer=null,syncInProgress=false,authInitPromise=null;
+const userDataKey=id=>KEY+':user:'+id;
+const dirtyKey=id=>KEY+':dirty:'+id;
+const defaultState=()=>({products:[],places:[],prices:[],purchases:[],flat:false,tutorial:false});
+let S=defaultState();
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.products)S=Object.assign(defaultState(),r)}catch(e){}
+function readData(key){try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d&&Array.isArray(d.products)&&Array.isArray(d.prices))return Object.assign(defaultState(),d)}catch(e){}return null}
+function writeLocal(){try{localStorage.setItem(currentUser?userDataKey(currentUser.id):KEY,JSON.stringify(S))}catch(e){}}
+function dirty(){return !!(currentUser&&localStorage.getItem(dirtyKey(currentUser.id))==='1')}
+function setSyncState(label,state,detail){const el=$('#syncStatus');if(el){el.textContent=label;el.dataset.state=state}const d=$('#syncDetails');if(d&&detail)d.textContent=detail}
+function markDirty(){if(!currentUser)return;try{localStorage.setItem(dirtyKey(currentUser.id),'1')}catch(e){}setSyncState(navigator.onLine?'Aguardando':'Offline · salvo',navigator.onLine?'pending':'offline','Alterações guardadas neste aparelho. A sincronização será retomada quando houver conexão.');clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncCloud(),650)}
+function save(options={}){writeLocal();if(currentUser&&!options.remote)markDirty()}
+function normalizeData(data){return Object.assign(defaultState(),data||{});}
+function showAuthGate(message){document.body.classList.add('auth-locked');$('#authGate').hidden=false;if(message)$('#authError').textContent=message;}
+function hideAuthGate(){document.body.classList.remove('auth-locked');$('#authGate').hidden=true;$('#authError').textContent='';}
+function setAccount(user){$('#accountName').textContent=user.user_metadata?.full_name||user.user_metadata?.name||'Conta conectada';$('#accountEmail').textContent=user.email||'';}
+async function syncCloud(){
+ if(!supabaseClient||!currentUser||!navigator.onLine||syncInProgress)return;
+ syncInProgress=true;
+ const snapshot=JSON.stringify(S);
+ setSyncState('Sincronizando', 'pending','Enviando alterações ao Supabase.');
+ try{
+  const {error}=await supabaseClient.from(CLOUD_TABLE).upsert({user_id:currentUser.id,data:JSON.parse(snapshot),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  if(snapshot===JSON.stringify(S)){try{localStorage.removeItem(dirtyKey(currentUser.id));localStorage.setItem(KEY+':synced:'+currentUser.id,new Date().toISOString())}catch(e){}}
+  setSyncState(dirty()?'Alterações pendentes':'Sincronizado',dirty()?'pending':'synced',dirty()?'Há alterações aguardando envio.':'Seus dados estão sincronizados com o Supabase.');
+ }catch(error){setSyncState('Não sincronizado','pending','Os dados continuam salvos neste aparelho. A nuvem será atualizada quando possível.');}
+ finally{syncInProgress=false;}
+}
+async function refreshCloud(){
+ if(!supabaseClient||!currentUser||!navigator.onLine)return;
+ if(dirty()){await syncCloud();return;}
+ try{
+  const {data,error}=await supabaseClient.from(CLOUD_TABLE).select('data,updated_at').eq('user_id',currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(data?.data){S=normalizeData(data.data);writeLocal();render();flat();setSyncState('Sincronizado','synced','Dados atualizados a partir da nuvem.');}
+  else{markDirty();}
+ }catch(e){setSyncState('Offline · salvo','offline','Não foi possível consultar a nuvem. Os dados locais continuam disponíveis.');}
+}
+function subscribeRealtime(){
+ if(!supabaseClient||!currentUser||!navigator.onLine)return;
+ if(syncChannel){supabaseClient.removeChannel(syncChannel);syncChannel=null;}
+ syncChannel=supabaseClient.channel('orfin-menor-preco-'+currentUser.id).on('postgres_changes',{event:'*',schema:'public',table:CLOUD_TABLE,filter:'user_id=eq.'+currentUser.id},payload=>{
+  if(payload.new?.data&&!dirty()){
+   S=normalizeData(payload.new.data);writeLocal();render();flat();
+   setSyncState('Sincronizado','synced','Outro dispositivo atualizou os dados.');
+  }
+ }).subscribe();
+}
+async function activateUser(user){
+ if(!user)return;
+ if(currentUser?.id===user.id&&!authInitPromise)return;
+ if(authInitPromise)return authInitPromise;
+ authInitPromise=(async()=>{
+  currentUser=user;setAccount(user);hideAuthGate();
+  const cached=readData(userDataKey(user.id));
+  const legacy=readData(KEY);
+  if(!navigator.onLine){
+   if(cached){S=cached;render();flat();setSyncState('Offline · salvo','offline','Sessão mantida neste aparelho. As alterações serão sincronizadas quando a conexão voltar.');}
+   else{showAuthGate('Conecte-se à internet para concluir o primeiro acesso. Depois, o app poderá abrir offline.');}
+   return;
+  }
+  try{
+   const {data:cloud,error}=await supabaseClient.from(CLOUD_TABLE).select('data,updated_at').eq('user_id',user.id).maybeSingle();
+   if(error)throw error;
+   if(cloud?.data){
+    if(cached&&localStorage.getItem(dirtyKey(user.id))==='1')S=cached;
+    else{S=normalizeData(cloud.data);writeLocal();try{localStorage.removeItem(dirtyKey(user.id))}catch(e){}}
+   }else if(cached){S=cached;try{localStorage.setItem(dirtyKey(user.id),'1')}catch(e){}}
+   else if(legacy){S=legacy;writeLocal();try{localStorage.setItem(dirtyKey(user.id),'1')}catch(e){}}
+   else{S=defaultState();writeLocal();try{localStorage.setItem(dirtyKey(user.id),'1')}catch(e){}}
+   render();flat();
+   if(dirty())await syncCloud();else setSyncState('Sincronizado','synced','Seus dados estão sincronizados com o Supabase.');
+   subscribeRealtime();
+   try{if(navigator.storage?.persist)navigator.storage.persist()}catch(e){}
+   if(!S.tutorial)openM('tutorialModal');
+  }catch(error){
+   if(cached){S=cached;render();flat();setSyncState('Offline · salvo','offline','Não foi possível conectar ao Supabase. Seus dados locais foram carregados.');}
+   else{showAuthGate('Não foi possível carregar seus dados. Verifique a conexão e tente novamente.');}
+  }
+ })();
+ try{await authInitPromise;}finally{authInitPromise=null;}
+}
+async function deactivateUser(){
+ currentUser=null;if(syncChannel&&supabaseClient){supabaseClient.removeChannel(syncChannel);syncChannel=null;}
+ S=defaultState();render();flat();closeM('manageModal');showAuthGate('');setSyncState('Offline','offline','Entre novamente para sincronizar seus dados.');
+}
+async function signInGoogle(){
+ const b=$('#googleSignIn');b.disabled=true;$('#authError').textContent='Abrindo o Google…';
+ try{
+  if(!supabaseClient)throw new Error('O serviço de autenticação ainda não carregou. Atualize a página com internet.');
+  const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+  if(error)throw error;
+ }catch(error){$('#authError').textContent=/provider|not enabled|unsupported/i.test(error.message||'')?'O login Google ainda não está ativado nas configurações de autenticação do Supabase.':(error.message||'Não foi possível iniciar o login.');}
+ finally{b.disabled=false;}
+}
+function signOut(){if(!supabaseClient)return;supabaseClient.auth.signOut().then(()=>deactivateUser()).catch(()=>deactivateUser());}
+function initializeAuth(){
+ if(!window.supabase?.createClient){showAuthGate('Não foi possível carregar a autenticação. Conecte-se à internet e recarregue.');return;}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  setTimeout(()=>{if(session?.user)activateUser(session.user);else if(event==='SIGNED_OUT')deactivateUser();},0);
+ });
+ supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error)throw error;
+  if(data?.session?.user)activateUser(data.session.user);
+  else showAuthGate('');
+ }).catch(()=>showAuthGate('Conecte-se à internet para fazer o primeiro acesso.'));
+}
+$('#googleSignIn').addEventListener('click',signInGoogle);
+window.addEventListener('online',()=>{if(currentUser){setSyncState('Conectado','pending','Conexão restabelecida. Conferindo a sincronização.');refreshCloud();subscribeRealtime();}});
+window.addEventListener('offline',()=>{if(currentUser)setSyncState('Offline · salvo','offline','Sem internet. Você pode continuar usando os dados deste aparelho.');});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&currentUser&&navigator.onLine){if(dirty())syncCloud();else refreshCloud();}});
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('#installBtn').hidden=false;});
+$('#installBtn').addEventListener('click',async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('#installBtn').hidden=true;}
+ else{alert('No Android: abra o menu do navegador e toque em “Instalar app” ou “Adicionar à tela inicial”. No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.');}
+});
+if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)$('#installBtn').hidden=true;
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+let A={product:null,place:null},Q={},B=0,filter='Todos',mgTab='products',toastT;
+const views=['produtos','menor','compra','historico'];
+const prod=id=>S.products.find(p=>p.id===id);
+function agg(p){const r=S.prices.filter(x=>x.pid===p.id).sort((a,b)=>a.price-b.price||b.ts-a.ts);return{r,min:r[0],max:r[r.length-1],n:r.length}}
+function toast(msg,win){const t=$('#toast');t.innerHTML=ic('check')+esc(msg);t.className='toast show'+(win?' win':'');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400)}
+/* navegação */
+function go(v){const i=views.indexOf(v);if(i<0)return;
+ $$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));
+ $$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ $('#navPill').style.transform=`translateX(${i*100}%)`;scrollTo({top:0});render()}
+const openM=id=>$('#'+id).classList.add('open'),closeM=id=>$('#'+id).classList.remove('open');
+/* máscara de valor */
+function mask(el){const d=el.value.replace(/\D/g,'').slice(0,9);const n=(parseInt(d||'0',10)/100);el.value=d?n.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';return n}
+const num=el=>parseInt(el.value.replace(/\D/g,'')||'0',10)/100;
+/* render */
+function render(){stats();cats();prods();best();buy();hist()}
+function stats(){const ag=S.products.map(agg),eco=ag.reduce((s,a)=>a.n>1?s+a.max.price-a.min.price:s,0);
+ $('#stats').innerHTML=`<div class="stat"><b>${S.products.length}</b><span>Produtos</span></div><div class="stat"><b>${S.prices.length}</b><span>Preços registrados</span></div><div class="stat win"><b>${brl(eco)}</b><span>Economia possível</span></div>`}
+function cats(){const c=[...new Set(S.products.map(p=>p.cat).filter(Boolean))];if(filter!=='Todos'&&!c.includes(filter))filter='Todos';
+ $('#categoryFilters').innerHTML=c.length?['Todos',...c].map(x=>`<button class="chip${x===filter?' active':''}" data-act="cat" data-c="${esc(x)}">${esc(x)}</button>`).join(''):''}
+function card(p,mode){const a=agg(p),ini=esc((p.name[0]||'?').toUpperCase());
+ let h=`<div class="card" data-act="rec" data-id="${p.id}" tabindex="0"><div class="p-row"><div class="avatar">${ini}</div><div style="flex:1;min-width:0"><div class="p-name">${esc(p.name)}</div><div class="meta">${p.cat?esc(p.cat)+' · ':''}${a.n} registro${a.n===1?'':'s'}</div></div>`;
+ h+=a.min?`<div class="p-price"><div class="price">${brl(a.min.price)}</div></div></div><div><span class="best">${ic('tag')}Menor preço</span></div><div class="place">${ic('pin')}${esc(a.min.place)}</div>`:`</div><div class="meta">Sem preço registrado</div>`;
+ if(mode==='best'&&a.n>1)h+=`<div class="worst-line">Mais caro: <b>${brl(a.max.price)}</b> em ${esc(a.max.place)}</div><div class="save-note t-good">Economia de ${brl(a.max.price-a.min.price)}</div>`;
+ if(mode==='prod')h+=`<div class="card-actions"><button class="small-btn yellow" data-act="addfor" data-id="${p.id}">${ic('plus')}Preço</button></div>`;
+ return h+'</div>'}
+function prods(){const q=norm($('#searchProducts').value);
+ const l=S.products.filter(p=>(filter==='Todos'||p.cat===filter)&&(!q||norm(p.name+' '+(p.cat||'')+' '+S.prices.filter(x=>x.pid===p.id).map(x=>x.place).join(' ')).includes(q)));
+ $('#productsGrid').innerHTML=l.length?l.map(p=>card(p,'prod')).join(''):`<div class="empty"><strong>${S.products.length?'Nada encontrado':'Sua memória de preços começa aqui'}</strong>${S.products.length?'Tente outra busca.':'Registre o primeiro produto e o ORFIN passa a lembrar por você.<br><button class="small-btn yellow" data-act="add">'+ic('plus')+'Registrar primeiro preço</button>'}</div>`}
+function best(){const q=norm($('#searchBest').value),ag=S.products.map(p=>({p,a:agg(p)})).filter(x=>x.a.min);
+ const top=ag.filter(x=>x.a.n>1).sort((x,y)=>(y.a.max.price-y.a.min.price)-(x.a.max.price-x.a.min.price)).slice(0,4);
+ $('#champs').innerHTML=top.map(x=>`<div class="champ"><b>${esc(x.p.name)}</b><span>economize ${brl(x.a.max.price-x.a.min.price)}</span></div>`).join('');
+ const l=ag.filter(x=>!q||norm(x.p.name+' '+x.a.min.place).includes(q)).sort((x,y)=>x.p.name.localeCompare(y.p.name));
+ $('#bestGrid').innerHTML=l.length?l.map(x=>card(x.p,'best')).join(''):`<div class="empty"><strong>Ainda não há preços</strong>Quando você registrar, o menor preço de cada produto aparece aqui.</div>`}
+function buy(){const q=norm($('#searchBuy').value),l=S.products.map(p=>({p,a:agg(p)})).filter(x=>x.a.min&&(!q||norm(x.p.name).includes(q)));
+ $('#purchaseGrid').innerHTML=l.length?l.map(({p,a})=>{const n=Q[p.id]||0;return `<div class="select-card${n?' selected':''}" data-id="${p.id}"><div class="buy-card-main"><div class="avatar">${esc((p.name[0]||'?').toUpperCase())}</div><div class="buy-card-body"><div class="buy-card-top"><span class="p-name">${esc(p.name)}</span><span class="check">${ic('check')}</span></div><div class="buy-card-meta">${esc(a.min.place)}</div><div class="buy-card-price">${brl(a.min.price)}</div></div></div><div class="buy-qty-row"><span class="qty-label">${n?brl(a.min.price*n):'Quantidade'}</span><div class="qty-control"><button data-act="qty" data-d="-1" data-id="${p.id}" ${n?'':'disabled'} aria-label="Menos">−</button><strong>${n}</strong><button data-act="qty" data-d="1" data-id="${p.id}" aria-label="Mais">+</button></div></div></div>`}).join(''):`<div class="empty"><strong>Nenhum produto disponível</strong>Registre preços para começar a simular.</div>`;sim()}
+function sim(){let tot=0,cnt=0;for(const id in Q){const p=prod(id);if(!p||!Q[id])continue;const a=agg(p);if(a.min){tot+=a.min.price*Q[id];cnt+=Q[id]}}
+ const rem=B-tot,over=B>0&&rem<0,pct=B>0?Math.min(100,tot/B*100):0;
+ $('#selCount').textContent=cnt;$('#selectedTotal').innerHTML=brl(tot).replace(/\s/g,'&nbsp;');$('#remaining').innerHTML=brl(rem).replace(/\s/g,'&nbsp;');
+ $('#remaining').style.color=over?'#FF8A7A':'#fff';$('#balanceCard').classList.toggle('over',over);
+ const m=$('#meterBar');m.style.width=pct+'%';m.style.background=over?'#D13B3B':pct>80?'#FF9F1C':'var(--lime)';
+ $('#meterMsg').textContent=!B?'Digite quanto você tem para começar.':over?`Passou ${brl(-rem)} do seu orçamento.`:`Ainda cabem ${brl(rem)}.`;
+ $('#savePurchaseBtn').disabled=!cnt;return{tot,cnt}}
+function hist(){const q=norm($('#searchHist').value),l=S.purchases.filter(h=>!q||norm(h.items.map(i=>i.name).join(' ')).includes(q)).sort((a,b)=>b.ts-a.ts);
+ $('#historyGrid').innerHTML=l.length?l.map(h=>`<div class="card"><div class="p-row"><div style="flex:1"><div class="p-name">${fdate(h.ts)}</div><div class="meta">${h.items.reduce((s,i)=>s+i.qty,0)} itens${h.budget?' · orçamento '+brl(h.budget):''}</div></div><div class="p-price"><div class="price">${brl(h.total)}</div></div></div>${h.items.map(i=>`<div class="hrow"><span>${i.qty}× ${esc(i.name)}</span><span class="price">${brl(i.price*i.qty)}</span></div>`).join('')}<div class="card-actions"><button class="del" data-act="del" data-t="purchase" data-id="${h.id}">Excluir</button></div></div>`).join(''):`<div class="empty"><strong>Nenhuma compra salva ainda</strong>Quando você montar uma compra e tocar em “Salvar compra no histórico”, ela aparecerá aqui.</div>`}
+/* modal registrar */
+function opts(k,q){const list=k==='product'?S.products:S.places.map(n=>({id:n,name:n})),nq=norm(q);
+ const m=list.filter(x=>!nq||norm(x.name).includes(nq)).slice(0,6);let h=m.map(x=>`<button class="opt" type="button" data-act="pkpick" data-k="${k}" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('');
+ if(q.trim()&&!list.some(x=>norm(x.name)===nq))h+=`<button class="opt new" type="button" data-act="pknew" data-k="${k}">${ic('plus')}Criar “${esc(q.trim())}”</button>`;
+ $('#pk-'+k+' .opts').innerHTML=h}
+function pk(k){const box=$('#pk-'+k),s=A[k];
+ if(s){box.innerHTML=`<div class="chosen${s.isNew?' is-new':''}"><span class="ok">${ic('check')}</span><div><b>${esc(s.name)}</b>${s.isNew?'<em>novo</em>':''}</div><button class="chosen-x" type="button" data-act="pkclear" data-k="${k}" aria-label="Trocar">${ic('x')}</button></div>`;return}
+ box.innerHTML=`<div class="combo">${ic('search')}<input class="pk-in" data-k="${k}" placeholder="${k==='product'?'Produto (ex: Arroz 5kg / Grãos)':'Mercado ou local'}" autocomplete="off"></div><div class="opts"></div>`;opts(k,'')}
+function openAdd(pid){A={product:null,place:null};if(pid){const p=prod(pid);if(p)A.product={id:p.id,name:p.name}}
+ $('#priceInput').value='';pk('product');pk('place');openM('addModal');setTimeout(()=>{const i=A.product?$('#pk-place .pk-in'):$('#pk-product .pk-in');i&&i.focus()},120)}
+function pick(k,id,isNew,name){A[k]=isNew?{name,isNew:true}:k==='product'?{id,name:prod(id).name}:{id,name:id};pk(k);
+ setTimeout(()=>{const n=k==='product'?$('#pk-place .pk-in'):null;(n||$('#priceInput')).focus()},60)}
+function shake(id){const e=$(id);e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+function saveRec(){const price=num($('#priceInput'));
+ if(!A.product)return shake('#f-product');if(!A.place)return shake('#f-place');if(!price)return shake('#f-price');
+ let p=A.product.id?prod(A.product.id):null;
+ if(!p){const[n,c]=A.product.name.split('/').map(s=>s.trim());p=S.products.find(x=>norm(x.name)===norm(n))||{id:uid(),name:n,cat:c||''};if(!prod(p.id))S.products.push(p)}
+ const place=A.place.name.trim();if(!S.places.some(x=>norm(x)===norm(place)))S.places.push(place);
+ const before=agg(p).min;S.prices.push({id:uid(),pid:p.id,place,price,ts:Date.now()});save();
+ closeM('addModal');render();const win=!before||price<before.price;toast(win&&before?'Novo menor preço!':'Preço registrado',win)}
+function openRec(id){const p=prod(id);if(!p)return;const a=agg(p);
+ $('#recBody').innerHTML=`<div class="modal-head"><h2>${esc(p.name)}</h2><button class="close" data-act="close" data-m="recModal" aria-label="Fechar">${ic('x')}</button></div><div class="rec-head">${a.n} registro${a.n===1?'':'s'}</div>${a.r.map((r,i)=>`<div class="rrow${i?'':' min'}"><span class="rk">${i?i+1:ic('check')}</span><div class="rn"><b>${esc(r.place)}</b><span>${fdate(r.ts)}</span></div><div class="rp">${brl(r.price)}</div><button class="del" data-act="del" data-t="price" data-id="${r.id}" data-p="${p.id}" aria-label="Excluir">${ic('x')}</button></div>`).join('')||'<div class="empty">Sem registros.</div>'}<button class="primary" style="margin-top:16px" data-act="addfor" data-id="${p.id}">${ic('plus')}Registrar novo preço</button>`;openM('recModal')}
+/* cadastros */
+function mg(){$('#mgSeg').innerHTML=[['products','Produtos'],['places','Locais']].map(([k,t])=>`<button class="${mgTab===k?'active':''}" data-act="mgtab" data-k="${k}">${t}</button>`).join('');
+ $('#mgInput').placeholder=mgTab==='products'?'Novo produto (nome / categoria)':'Novo local';
+ const l=mgTab==='products'?S.products.map(p=>({id:p.id,n:p.name,s:(p.cat?p.cat+' · ':'')+S.prices.filter(x=>x.pid===p.id).length+' preços'})):S.places.map(n=>({id:n,n,s:S.prices.filter(x=>x.place===n).length+' registros'}));
+ $('#mgList').innerHTML=l.map(x=>`<div class="mrow"><div><b>${esc(x.n)}</b><span>${esc(x.s)}</span></div><button class="del" data-act="del" data-t="${mgTab}" data-id="${esc(x.id)}" aria-label="Excluir">${ic('x')}</button></div>`).join('')||'<p class="meta">Nada cadastrado.</p>'}
+function mgAdd(){const v=$('#mgInput').value.trim();if(!v)return;
+ if(mgTab==='products'){const[n,c]=v.split('/').map(s=>s.trim());if(!S.products.some(p=>norm(p.name)===norm(n)))S.products.push({id:uid(),name:n,cat:c||''})}
+ else if(!S.places.some(p=>norm(p)===norm(v)))S.places.push(v);
+ $('#mgInput').value='';save();mg();render()}
+function del(b){if(!b.classList.contains('armed')){b.classList.add('armed');if(b.textContent.trim())b.dataset.o=b.textContent,b.textContent='Confirmar?';setTimeout(()=>{b.classList.remove('armed');if(b.dataset.o)b.textContent=b.dataset.o},2600);return}
+ const t=b.dataset.t,id=b.dataset.id;
+ if(t==='price'){S.prices=S.prices.filter(x=>x.id!==id);save();render();const p=prod(b.dataset.p);if(p&&agg(p).n)openRec(p.id);else closeM('recModal')}
+ else if(t==='purchase'){S.purchases=S.purchases.filter(x=>x.id!==id);save();hist()}
+ else if(t==='products'){S.products=S.products.filter(x=>x.id!==id);S.prices=S.prices.filter(x=>x.pid!==id);delete Q[id];save();mg();render()}
+ else if(t==='places'){S.places=S.places.filter(x=>x!==id);S.prices=S.prices.filter(x=>x.place!==id);save();mg();render()}}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='orfin-menor-preco-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup exportado')}
+function importData(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.prices))throw 0;if(!confirm('Os dados atuais serão substituídos. Continuar?'))return;S=Object.assign({products:[],places:[],prices:[],purchases:[],flat:false,tutorial:true},d);save();flat();render();mg();toast('Backup importado')}catch(e){toast('Arquivo inválido')}};r.readAsText(f)};i.click()}
+function flat(){document.body.classList.toggle('flat',!!S.flat);$('#flatSw').setAttribute('aria-checked',!!S.flat)}
+/* eventos */
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-view]');if(v)return go(v.dataset.view);
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,d=el.dataset;
+ switch(a){
+ case 'add':openAdd();break;case 'addfor':closeM('recModal');openAdd(d.id);break;
+ case 'manage':mg();openM('manageModal');break;
+ case 'close':closeM(d.m);break;
+ case 'backdrop':if(e.target===el&&el.id!=='tutorialModal')el.classList.remove('open');break;
+ case 'save':saveRec();break;
+ case 'pkpick':pick(d.k,d.id);break;
+ case 'pknew':pick(d.k,null,true,el.closest('.field').querySelector('.pk-in').value.trim());break;
+ case 'pkclear':A[d.k]=null;pk(d.k);{const i=$('#pk-'+d.k+' .pk-in');i&&i.focus()}break;
+ case 'rec':openRec(d.id);break;
+ case 'cat':filter=d.c;cats();prods();break;
+ case 'qty':{const id=d.id,n=Math.max(0,(Q[id]||0)+ +d.d);Q[id]=n;buy()}break;
+ case 'money':B=+d.v;$('#balanceInput').value=B.toLocaleString('pt-BR',{minimumFractionDigits:2});sim();break;
+ case 'clearsel':Q={};buy();break;
+ case 'savepurchase':{const items=[];let total=0;for(const id in Q){const p=prod(id);if(!p||!Q[id])continue;const m=agg(p).min;if(!m)continue;items.push({pid:id,name:p.name,qty:Q[id],price:m.price,place:m.place});total+=m.price*Q[id]}
+  if(!items.length)break;S.purchases.push({id:uid(),ts:Date.now(),items,total,budget:B||0});save();Q={};buy();hist();toast('Compra salva no histórico',true)}break;
+ case 'flat':S.flat=!S.flat;save();flat();break;
+ case 'signout':signOut();break;
+ case 'exportdata':exportData();break;case 'importdata':importData();break;
+ case 'mgtab':mgTab=d.k;mg();break;case 'mgadd':mgAdd();break;
+ case 'del':del(el);break;
+ case 'tutorialdone':S.tutorial=true;save();closeM('tutorialModal');break;}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='priceInput')mask(t);
+ else if(t.id==='balanceInput'){B=mask(t);sim()}
+ else if(t.classList.contains('pk-in'))opts(t.dataset.k,t.value);
+ else if(t.id==='searchProducts')prods();else if(t.id==='searchBest')best();
+ else if(t.id==='searchBuy')buy();else if(t.id==='searchHist')hist()});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(e.key==='Escape')$$('.modal-back.open:not(#tutorialModal)').forEach(m=>m.classList.remove('open'));
+ if(e.key==='Enter'){
+  if(t.classList.contains('pk-in')){e.preventDefault();const o=t.closest('.field').querySelector('.opt');if(o)o.click()}
+  else if(t.id==='priceInput'){e.preventDefault();saveRec()}
+  else if(t.id==='mgInput'){e.preventDefault();mgAdd()}
+  else if(t.classList.contains('card')&&t.dataset.act==='rec')openRec(t.dataset.id)}});
+flat();render();go('produtos');
+initializeAuth();
+})();
+</script>
+</body></html>
